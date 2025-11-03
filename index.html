@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bozó — Painel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="brand">Bozó</h1>
+      <nav class="main-nav" aria-label="Navegação">
+        <button class="nav-btn" type="button">Home</button>
+        <button class="nav-btn" type="button">Jogar</button>
+        <button class="nav-btn" type="button">Histórico</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- player area: nome + cor + adicionar -->
+    <section class="player-area" aria-label="Informações do jogador">
+      <label class="field name-field">
+        <span class="visually-hidden">Nome do jogador</span>
+        <input id="player-name" class="player-name" type="text" placeholder="Nome" maxlength="18" />
+      </label>
+
+      <label class="field color-field">
+        <span class="visually-hidden">Cor</span>
+        <input id="player-color" type="color" value="#ff8a65" aria-label="Escolher cor do jogador" />
+      </label>
+
+      <div class="field">
+        <button id="add-player" class="action-btn small" type="button">Adicionar</button>
+      </div>
+    </section>
+
+    <!-- controles principais -->
+    <section class="controls" aria-label="Controles do jogo">
+      <button id="play-btn" class="action-btn" type="button">Jogar</button>
+      <button id="reset-btn" class="action-btn" type="button">Reiniciar</button>
+      <button id="result-btn" class="action-btn" type="button">Resultado</button>
+    </section>
+
+    <!-- tabuleiro centralizado verticalmente para garantir visibilidade -->
+    <section class="board-section" aria-label="Tabuleiro de pontuação">
+      <div class="board-wrapper">
+
+        <div class="board" id="board-grid" aria-live="polite">
+          <!-- Linha 1 -->
+          <div class="input-container"><input type="text" placeholder="Às" readonly inputmode="none" tabindex="0" data-index="0" aria-label="Às"></div>
+          <div class="input-container"><input type="text" placeholder="Full" readonly inputmode="none" tabindex="0" data-index="1" aria-label="Full"></div>
+          <div class="input-container"><input type="text" placeholder="Quadra" readonly inputmode="none" tabindex="0" data-index="2" aria-label="Quadra"></div>
+
+          <!-- Linha 2 -->
+          <div class="input-container"><input type="text" placeholder="Duque" readonly inputmode="none" tabindex="0" data-index="3" aria-label="Duque"></div>
+          <div class="input-container"><input type="text" placeholder="Seguida" readonly inputmode="none" tabindex="0" data-index="4" aria-label="Seguida"></div>
+          <div class="input-container"><input type="text" placeholder="Quina" readonly inputmode="none" tabindex="0" data-index="5" aria-label="Quina"></div>
+
+          <!-- Linha 3 -->
+          <div class="input-container"><input type="text" placeholder="Terno" readonly inputmode="none" tabindex="0" data-index="6" aria-label="Terno"></div>
+          <div class="input-container"><input type="text" placeholder="Quadrada" readonly inputmode="none" tabindex="0" data-index="7" aria-label="Quadrada"></div>
+          <div class="input-container"><input type="text" placeholder="Sena" readonly inputmode="none" tabindex="0" data-index="8" aria-label="Sena"></div>
+
+          <!-- Linha 4: prev | General | next -->
+          <button class="nav-grid prev-grid" id="prev-player" aria-label="Jogador anterior">‹</button>
+          <div class="input-container input-last"><input type="text" placeholder="General" readonly inputmode="none" tabindex="0" data-index="9" aria-label="General"></div>
+          <button class="nav-grid next-grid" id="next-player" aria-label="Próximo jogador">›</button>
+        </div>
+
+      </div>
+
+      <!-- opções (injetadas pelo JS ao clicar no input) -->
+      <div id="button-area" class="options-area" aria-live="polite"></div>
+
+      <!-- botão marcar pontos -->
+      <div class="mark-area">
+        <button id="mark-score" class="primary-btn" type="button">Marcar pontos</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="socials" aria-label="Redes sociais">
+        <a class="social" href="#" aria-label="Instagram">IG</a>
+        <a class="social" href="#" aria-label="Facebook">FB</a>
+        <a class="social" href="#" aria-label="Twitter">TW</a>
+      </div>
+
+      <div class="about">
+        <small>Bozó — feito com ❤️. <a href="#" class="link">Sobre / Contato</a></small>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

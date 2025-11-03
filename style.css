@@ -1,0 +1,252 @@
+:root{
+  --bg: #fff8f3;
+  --card: #ffffff;
+  --accent: #ff8a65;      /* coral */
+  --accent-2: #4db6ac;    /* teal */
+  --text: #1f2937;
+  --muted: #6b7280;
+  --radius: 12px;
+  --gap: 10px;
+}
+
+/* reset básico */
+* { box-sizing: border-box; }
+html,body { height:100%; }
+body {
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  padding-bottom: 84px; /* espaço para footer */
+}
+
+/* centralização da largura geral */
+.site-header, .main, .site-footer { max-width:1100px; margin-left:auto; margin-right:auto; }
+
+/* header compactado */
+.site-header {
+  background: var(--card);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  position: sticky;
+  top:0;
+  z-index:30;
+}
+.header-inner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 12px;
+}
+.brand { margin:0; font-size:1rem; font-weight:700; color:var(--accent-2); }
+.main-nav { display:flex; gap:8px; }
+.nav-btn { background:transparent; border:none; padding:6px 8px; font-size:0.9rem; border-radius:8px; cursor:pointer; color:var(--accent-2); }
+
+/* main container: garantimos que board e botão caibam verticalmente */
+.main {
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-items:center;
+  min-height: calc(100vh - 112px); /* cabeça + footer estimados */
+}
+
+/* PLAYER AREA: compacta e em 1 linha */
+.player-area {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  width:100%;
+  padding:4px 6px;
+}
+
+/* Nome reduzido para caber em uma linha com color e botão */
+.player-name {
+  flex: 1 1 auto;
+  min-width: 90px;
+  max-width: calc(100% - 110px); /* reserva espaço para color + botão */
+  padding:8px 10px;
+  font-size:0.95rem;
+  border-radius:10px;
+  border:1px solid #f1e0da;
+  background:var(--card);
+}
+
+.color-field input[type="color"] {
+  width:40px;
+  height:40px;
+  padding:0;
+  border-radius:8px;
+  border:1px solid #f1e0da;
+  background:transparent;
+}
+
+/* botão adicionar menor */
+.action-btn.small {
+  padding:8px 10px;
+  border-radius:8px;
+  background:var(--accent-2);
+  color:white;
+  border:none;
+  font-weight:700;
+}
+
+/* CONTROLS (Jogar / Reiniciar / Resultado) */
+.controls {
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  width:100%;
+}
+.action-btn {
+  background:transparent;
+  border:1px solid #f1e0da;
+  padding:8px 10px;
+  border-radius:8px;
+  min-width:92px;
+  cursor:pointer;
+  font-weight:700;
+  color:var(--accent);
+}
+
+/* BOARD SECTION - ocupa espaço central e é responsivo */
+.board-section {
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  align-items:center;
+  justify-content:center; /* centraliza verticalmente dentro do espaço disponível */
+}
+
+/* wrapper do tabuleiro */
+.board-wrapper {
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* GRID: força 3 colunas em todos os tamanhos para manter 3/3/3/1 */
+.board {
+  width:100%;
+  max-width:640px;
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap:8px;
+  padding:8px;
+  border-radius:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,250,248,0.95));
+  border:1px solid rgba(0,0,0,0.03);
+  align-items:center; /* importante para alinhar nav-grid */
+}
+
+/* inputs */
+.input-container input {
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ffd6cc;
+  text-align:center;
+  font-weight:700;
+  background:linear-gradient(180deg,#fff,#fff6f4);
+  cursor:pointer;
+  font-size:0.96rem;
+  color:var(--text);
+}
+
+/* General centralizado (última linha) e mesmo tamanho */
+.input-last { grid-column: 2 / 3; justify-self: center; align-self:center; }
+
+/* nav buttons ao lado do General (dentro do grid) */
+.nav-grid {
+  background:var(--card);
+  border:2px solid rgba(255,138,101,0.08);
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+  cursor:pointer;
+  align-self:center; /* garante centralização vertical */
+}
+
+/* área de opções e botão marcar */
+.options-area {
+  margin-top:6px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+  min-height:48px;
+  width:100%;
+}
+.options-area button {
+  padding:8px 12px;
+  border-radius:8px;
+  border:none;
+  background:var(--accent);
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+  font-size:0.95rem;
+}
+
+/* marcar */
+.mark-area {
+  margin-top:6px;
+  display:flex;
+  justify-content:center;
+  width:100%;
+  padding-bottom:6px;
+}
+.primary-btn {
+  background:var(--accent-2);
+  color:white;
+  border:none;
+  padding:10px 16px;
+  border-radius:10px;
+  font-weight:800;
+  font-size:1rem;
+  cursor:pointer;
+  min-width:160px;
+}
+
+/* footer compacto */
+.site-footer {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:var(--card);
+  border-top:1px solid #f2e6e2;
+  padding:8px 12px;
+  box-shadow: 0 -6px 16px rgba(0,0,0,0.03);
+}
+.footer-inner {
+  display:flex; align-items:center; justify-content:space-between; gap:8px; max-width:1100px; margin:0 auto;
+}
+
+/* Foco visível */
+input:focus, button:focus { outline: 3px solid rgba(77,182,172,0.12); outline-offset: 2px; }
+
+/* MOBILE tweaks */
+@media (max-width: 420px) {
+  .player-name { font-size:0.92rem; padding:8px; }
+  .action-btn.small { padding:7px 8px; min-width:72px; }
+  .nav-grid { width:40px; height:40px; font-size:18px; }
+  .input-container input { padding:8px; font-size:0.92rem; }
+  .primary-btn { min-width:140px; padding:10px 12px; font-size:0.96rem; }
+  .board { gap:6px; padding:6px; }
+  .main { min-height: calc(100vh - 104px); } /* ajusta para header/footer menores */
+}
+
+/* larger screens improvements */
+@media (min-width: 900px) {
+  .player-name { max-width: 360px; }
+  .nav-grid { width:52px; height:52px; font-size:22px; border-radius:12px; }
+  .primary-btn { min-width:220px; }
+}
